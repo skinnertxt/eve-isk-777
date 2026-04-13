@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EVE ISK 777 ULTRA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial;background:#0b0f1a;color:white;}
+header{background:#111827;padding:15px;display:flex;justify-content:space-between;align-items:center;}
+.logo{color:#38bdf8;font-size:22px;font-weight:bold;}
+.container{padding:20px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;}
+.card{background:#1f2937;padding:15px;border-radius:10px;}
+button{background:#38bdf8;border:none;padding:10px;width:100%;cursor:pointer;}
+.chat{position:fixed;bottom:10px;right:10px;width:320px;background:#1f2937;padding:10px;border-radius:10px;}
+input,textarea{width:100%;padding:8px;margin-top:5px;background:#111;color:white;border:none;}
+.admin{display:none;}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">EVE ISK 777</div>
+<div>🟢 Online</div>
+</header>
+
+<div class="container">
+<h2>Buy EVE Online Items</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>1B ISK</h3>
+<p>$5</p>
+<button onclick="buy('1B ISK')">Buy</button>
+</div>
+
+<div class="card">
+<h3>PLEX</h3>
+<p>$20</p>
+<button onclick="buy('PLEX')">Buy</button>
+</div>
+
+<div class="card">
+<h3>Ships</h3>
+<p>$15+</p>
+<button onclick="buy('Ships')">Buy</button>
+</div>
+
+</div>
+
+<h2>Contact</h2>
+<input id="name" placeholder="Your name">
+<textarea id="message" placeholder="Write what you want"></textarea>
+<button onclick="sendMsg()">Send</button>
+
+<h2>Admin Panel</h2>
+<input type="password" id="pass" placeholder="Password">
+<button onclick="login()">Login</button>
+
+<div class="admin" id="adminPanel">
+<h3>Orders</h3>
+<ul id="orders"></ul>
+</div>
+
+</div>
+
+<div class="chat">
+<h4>Live Chat</h4>
+<div id="chatBox"></div>
+<input id="chatInput" placeholder="Message">
+<button onclick="chat()">Send</button>
+</div>
+
+<script>
+let orders=[];
+
+function buy(item){
+orders.push(item);
+alert("Order: "+item);
+render();
+}
+
+function render(){
+let list=document.getElementById("orders");
+list.innerHTML="";
+orders.forEach(o=>{
+let li=document.createElement("li");
+li.innerText=o;
+list.appendChild(li);
+});
+}
+
+function sendMsg(){
+alert("Message sent (demo)");
+}
+
+function login(){
+let p=document.getElementById("pass").value;
+if(p==="777admin"){
+document.getElementById("adminPanel").style.display="block";
+alert("Admin access granted");
+}else{
+alert("Wrong password");
+}
+}
+
+function chat(){
+let input=document.getElementById("chatInput");
+let box=document.getElementById("chatBox");
+box.innerHTML+="<p>"+input.value+"</p>";
+input.value="";
+}
+</script>
+
+</body>
+</html>
